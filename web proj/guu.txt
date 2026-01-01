@@ -1,0 +1,47 @@
+const recipes = [
+    {
+        title: "Creamy Spaghetti Carbonara",
+        img: "https://via.placeholder.com/400x250?text=Spaghetti+Carbonara",
+        rating: "⭐ 4.8 (234 reviews)",
+        prep: "15 min",
+        cook: "20 min",
+        servings: 4,
+        ingredients: ["400g spaghetti pasta", "4 eggs", "100g pancetta", "Parmesan cheese"]
+    },
+    {
+        title: "Mediterranean Chicken Salad",
+        img: "https://via.placeholder.com/400x250?text=Chicken+Salad",
+        rating: "⭐ 4.7 (195 reviews)",
+        prep: "10 min",
+        cook: "0 min",
+        servings: 2,
+        ingredients: ["2 chicken breasts", "Lettuce", "Tomatoes", "Olives", "Feta cheese"]
+    },
+    {
+        title: "Veggie Stir Fry",
+        img: "https://via.placeholder.com/400x250?text=Veggie+Stir+Fry",
+        rating: "⭐ 4.9 (310 reviews)",
+        prep: "12 min",
+        cook: "15 min",
+        servings: 3,
+        ingredients: ["Broccoli", "Carrots", "Bell peppers", "Soy sauce", "Rice"]
+    }
+];
+
+function tryAnother() {
+    const random = recipes[Math.floor(Math.random() * recipes.length)];
+    document.getElementById("recipeImg").src = random.img;
+    document.getElementById("recipeTitle").innerText = random.title;
+    document.querySelector(".rating").innerText = random.rating;
+    document.getElementById("prepTime").innerText = random.prep;
+    document.getElementById("cookTime").innerText = random.cook;
+    document.getElementById("servings").innerText = random.servings;
+
+    const ingredientList = document.getElementById("ingredientList");
+    ingredientList.innerHTML = "";
+    random.ingredients.forEach(item => {
+        const li = document.createElement("li");
+        li.innerText = item;
+        ingredientList.appendChild(li);
+    });
+}
